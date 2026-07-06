@@ -1,0 +1,539 @@
+/*
+ * Fase 5.0 — Visual Polish (AAA)
+ * Tokens, spacing rhythm, icon slots, hover parity, shadow language.
+ * CSS only — no logic changes.
+ */
+
+.fantasy-app {
+  --polish-motion: 200ms ease-out;
+  --polish-space-xs: 8px;
+  --polish-space-sm: 12px;
+  --polish-space-md: 16px;
+  --polish-space-lg: 20px;
+  --polish-icon-slot: 48px;
+  --polish-icon-size: 32px;
+  --polish-emblem-slot: 44px;
+  --polish-hover-transform: scale(1.02);
+  --polish-shadow-soft:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.22);
+  --polish-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* ── 1 & 2: spacing rhythm (banner → header → tabs → content) ── */
+
+.fantasy-panel-view--race {
+  --hud-space-md: var(--polish-space-md);
+  --hud-space-lg: var(--polish-space-lg);
+}
+
+.race-identity-header {
+  align-items: center;
+  gap: var(--polish-space-md);
+  margin-bottom: var(--polish-space-md);
+}
+
+.fantasy-app .race-identity-header .wc-race-header-emblem {
+  width: calc(var(--polish-emblem-slot) * 2);
+  height: calc(var(--polish-emblem-slot) * 2);
+  min-width: calc(var(--polish-emblem-slot) * 2);
+  min-height: calc(var(--polish-emblem-slot) * 2);
+}
+
+.fantasy-app .race-identity-header .wc-race-header-emblem > img {
+  transform: scale(2);
+  transform-origin: center;
+}
+
+.fantasy-app .fantasy-panel-view.fantasy-glow-purple .hud-header .wc-race-header-emblem {
+  width: calc(var(--polish-emblem-slot) * 2);
+  height: calc(var(--polish-emblem-slot) * 2);
+  min-width: calc(var(--polish-emblem-slot) * 2);
+  min-height: calc(var(--polish-emblem-slot) * 2);
+}
+
+.fantasy-app .fantasy-panel-view.fantasy-glow-purple .hud-header .wc-race-header-emblem > img {
+  transform: scale(2);
+  transform-origin: center;
+}
+
+.race-detail-tabs {
+  margin-bottom: var(--polish-space-md);
+}
+
+.hud-container .hud-header {
+  margin-bottom: var(--polish-space-md);
+}
+
+.fantasy-panel-view .fantasy-page-header.wc-plate-header {
+  padding: var(--polish-space-sm) var(--polish-space-md);
+}
+
+.fantasy-section-header {
+  gap: var(--polish-space-sm);
+  margin-bottom: var(--polish-space-lg);
+  align-items: center;
+}
+
+.fantasy-tabs-bar {
+  gap: var(--polish-space-xs);
+  padding-bottom: var(--polish-space-sm);
+  margin-bottom: var(--polish-space-lg);
+}
+
+.fantasy-tab {
+  gap: var(--polish-space-xs);
+  padding: 10px var(--polish-space-sm);
+  min-height: var(--polish-icon-slot);
+  align-items: center;
+}
+
+/* ── 4 & 5: PNG/WebP inside icon slots only (not SVG, not banners) ── */
+
+.fantasy-nav-icon > img,
+.fantasy-sidebar .fantasy-nav-icon img,
+.fantasy-icon-box > img,
+.fantasy-sidebar .fantasy-icon-box img,
+.fantasy-section-icon > img,
+.fantasy-section-header .fantasy-section-icon img,
+.ranking-tier-header--selectable .fantasy-section-icon img,
+.fantasy-app .fantasy-tab img.fantasy-png,
+.fantasy-app .fantasy-tab img[class*='object-contain'] {
+  width: var(--polish-icon-size) !important;
+  height: var(--polish-icon-size) !important;
+  max-width: var(--polish-icon-size) !important;
+  max-height: var(--polish-icon-size) !important;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  margin: 0 auto;
+  transform: scale(2);
+  transform-origin: center;
+}
+
+.fantasy-app .wc-race-header-emblem > img,
+.ranking-tier-header--selectable img[class*='object-contain'] {
+  width: var(--polish-icon-size) !important;
+  height: var(--polish-icon-size) !important;
+  max-width: var(--polish-icon-size) !important;
+  max-height: var(--polish-icon-size) !important;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  margin: 0 auto;
+}
+
+.fantasy-app .fantasy-icon-box,
+.fantasy-app .fantasy-section-icon {
+  width: var(--polish-icon-slot);
+  height: var(--polish-icon-slot);
+  min-width: var(--polish-icon-slot);
+  min-height: var(--polish-icon-slot);
+  padding: 4px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fantasy-app .wc-race-header-emblem {
+  width: var(--polish-emblem-slot);
+  height: var(--polish-emblem-slot);
+  min-width: var(--polish-emblem-slot);
+  min-height: var(--polish-emblem-slot);
+  padding: 6px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── 3 & 8: rankings readability + breathing room ── */
+
+.hud-rankings-layout .hud-panel {
+  padding-bottom: var(--polish-space-xs);
+}
+
+.hud-panel .fantasy-leaderboard {
+  padding: var(--polish-space-sm);
+}
+
+.hud-panel .fantasy-leaderboard-header {
+  margin-bottom: var(--polish-space-sm);
+  padding-bottom: var(--polish-space-sm);
+  padding-inline: var(--polish-space-sm);
+  align-items: center;
+}
+
+.hud-panel .fantasy-leaderboard-body {
+  gap: 11px;
+}
+
+.hud-panel .ranking-density--primary .fantasy-leaderboard-body {
+  gap: 15px;
+}
+
+.hud-panel .ranking-density--normal .fantasy-leaderboard-body {
+  gap: 11px;
+}
+
+.hud-panel .ranking-density--secondary .fantasy-leaderboard-body {
+  gap: 8px;
+}
+
+.hud-panel .fantasy-ranking-row {
+  align-items: center;
+  padding-top: calc(var(--polish-space-sm) + 2px);
+  padding-bottom: calc(var(--polish-space-sm) + 2px);
+}
+
+.hud-panel .fantasy-leaderboard-header-pos,
+.hud-panel .fantasy-ranking-pos {
+  width: 4.5rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hud-panel .fantasy-ranking-player {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding-right: var(--polish-space-xs);
+}
+
+.hud-panel .fantasy-position {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.hud-panel .fantasy-player-name,
+.hud-panel .fantasy-player-name-empty {
+  line-height: 1.4;
+}
+
+.hud-panel .fantasy-comment {
+  line-height: 1.5;
+  padding-top: 1px;
+}
+
+.hud-module .fantasy-table-stack > * + * {
+  margin-top: var(--polish-space-lg);
+}
+
+/* ── 6: unified hover language ── */
+
+.fantasy-nav-item,
+.fantasy-ranking-row,
+.fantasy-tab,
+.fantasy-btn,
+.ranking-tier-header--selectable,
+.hud-module--selectable,
+.fantasy-league-tab {
+  transition:
+    transform var(--polish-motion),
+    opacity var(--polish-motion),
+    box-shadow var(--polish-motion),
+    border-color var(--polish-motion),
+    background-color var(--polish-motion),
+    color var(--polish-motion);
+}
+
+.fantasy-nav-item:hover {
+  transform: var(--polish-hover-transform);
+}
+
+.fantasy-nav-item.fantasy-nav-active:hover {
+  transform: var(--polish-hover-transform);
+}
+
+.fantasy-nav-active .fantasy-nav-icon-active {
+  transform: none;
+}
+
+.fantasy-ranking-row:hover {
+  transform: translateX(2px) var(--polish-hover-transform);
+}
+
+.fantasy-ranking-row:hover .fantasy-position-badge {
+  transform: var(--polish-hover-transform);
+}
+
+.hud-panel .fantasy-ranking-row:hover {
+  transform: translateX(2px) var(--polish-hover-transform);
+}
+
+.hud-panel .fantasy-ranking-row:hover .fantasy-position-badge {
+  transform: var(--polish-hover-transform);
+}
+
+.fantasy-tab-inactive:hover {
+  transform: var(--polish-hover-transform);
+}
+
+.fantasy-btn:hover {
+  transform: var(--polish-hover-transform);
+}
+
+.fantasy-btn:active {
+  transform: scale(0.99);
+}
+
+.ranking-tier-header--selectable:hover {
+  transform: var(--polish-hover-transform);
+}
+
+.ranking-tier-header--selectable:active {
+  transform: scale(1);
+}
+
+.hud-module--selectable:hover {
+  transform: var(--polish-hover-transform);
+}
+
+.fantasy-league-tab:hover {
+  transform: var(--polish-hover-transform);
+}
+
+/* ── 9: shadow consolidation inside HUD ── */
+
+.hud-panel .fantasy-leaderboard {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+}
+
+.hud-panel .fantasy-ranking-row:not(.fantasy-top-row-1):not(.fantasy-top-row-2):not(.fantasy-top-row-3) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.hud-panel .fantasy-ranking-row:not(.fantasy-top-row-1):not(.fantasy-top-row-2):not(.fantasy-top-row-3):hover {
+  box-shadow: var(--polish-shadow-hover);
+}
+
+.hud-container .fantasy-tab-active {
+  box-shadow: var(--polish-shadow-soft);
+}
+
+.fantasy-nav-icon-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 8px rgba(168, 128, 56, 0.18) !important;
+}
+
+.fantasy-nav-item:hover .fantasy-nav-icon-inactive {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ── 10: sidebar + collapsed layout parity ── */
+
+.fantasy-sidebar .fantasy-section-divider::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .fantasy-content-chrome,
+  .fantasy-main {
+    transition:
+      flex var(--polish-motion),
+      width var(--polish-motion),
+      padding var(--polish-motion);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fantasy-nav-item:hover,
+  .fantasy-ranking-row:hover,
+  .fantasy-tab-inactive:hover,
+  .fantasy-btn:hover,
+  .ranking-tier-header--selectable:hover,
+  .hud-module--selectable:hover,
+  .fantasy-league-tab:hover,
+  .fantasy-ranking-row:hover .fantasy-position-badge,
+  .hud-panel .fantasy-ranking-row:hover,
+  .hud-panel .fantasy-ranking-row:hover .fantasy-position-badge {
+    transform: none;
+  }
+}
+
+/* ── Fase 5.1: tier tab rankings (single view, all tiers mounted) ── */
+
+.race-tier-rankings {
+  --hud-space-xs: 7px;
+  --hud-space-sm: 11px;
+  --hud-space-md: 14px;
+  --hud-space-lg: 18px;
+}
+
+.race-tier-tabs {
+  margin-bottom: var(--hud-space-md);
+}
+
+.race-tier-tabs-bar {
+  margin-bottom: 0;
+  padding-bottom: var(--hud-space-sm);
+}
+
+/* Tab buttons: proportional room for scaled PNG + full labels (img unchanged) */
+.race-tier-tabs-bar .fantasy-tab,
+.race-detail-tabs .fantasy-tab {
+  gap: 14px;
+  min-height: calc(var(--polish-icon-size) * 2 + 10px);
+  padding: 10px 16px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.fantasy-sidebar--expanded .fantasy-nav-item {
+  gap: 1rem;
+}
+
+.race-tier-rankings-panel {
+  position: relative;
+  min-height: 12rem;
+  padding: var(--hud-space-sm);
+  gap: var(--hud-space-sm);
+}
+
+.race-tier-panel--hidden {
+  display: none;
+}
+
+.race-tier-panel--active {
+  display: block;
+}
+
+.race-tier-ranking-module {
+  padding: calc(var(--hud-space-sm) * 0.95) var(--hud-space-md);
+}
+
+.race-tier-rankings .fantasy-section-header {
+  margin-bottom: calc(var(--polish-space-lg, 20px) * 0.9);
+}
+
+.race-tier-rankings .fantasy-table-stack {
+  gap: calc(var(--polish-space-lg, 20px) * 0.9);
+}
+
+.race-tier-rankings .fantasy-section-header .fantasy-section-icon {
+  width: calc(var(--polish-icon-slot, 40px) * 1.08);
+  height: calc(var(--polish-icon-slot, 40px) * 1.08);
+  min-width: calc(var(--polish-icon-slot, 40px) * 1.08);
+  min-height: calc(var(--polish-icon-slot, 40px) * 1.08);
+}
+
+.race-tier-rankings .hud-panel .fantasy-ranking-row {
+  padding-top: calc(var(--polish-space-sm, 12px) * 0.95);
+  padding-bottom: calc(var(--polish-space-sm, 12px) * 0.95);
+}
+
+.race-tier-rankings .hud-panel .fantasy-leaderboard-header {
+  margin-bottom: calc(var(--polish-space-sm, 12px) * 0.9);
+  padding-bottom: calc(var(--polish-space-sm, 12px) * 0.9);
+}
+
+.race-tier-rankings .hud-panel .fantasy-leaderboard-body {
+  gap: 10px;
+}
+
+.race-tier-rankings .hud-panel .ranking-density--primary .fantasy-leaderboard-body {
+  gap: 13px;
+}
+
+.race-tier-rankings .hud-panel .ranking-density--normal .fantasy-leaderboard-body {
+  gap: 10px;
+}
+
+.race-tier-rankings .hud-panel .ranking-density--secondary .fantasy-leaderboard-body {
+  gap: 7px;
+}
+
+/* ── Fase 5.1+: ranking skeleton ── */
+
+.ranking-skeleton {
+  display: grid;
+  gap: 10px;
+  padding: var(--polish-space-sm, 12px) 0;
+}
+
+.ranking-skeleton-row {
+  height: 42px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: #2a2a2a;
+  opacity: 0.35;
+}
+
+.ranking-skeleton-row:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Ranking top-3 medal PNGs ── */
+
+.ranking-position-medal {
+  width: 60px;
+  height: 60px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  margin: 0 auto;
+  padding: 2px;
+}
+
+.ranking-density--primary .ranking-position-medal {
+  width: 64px;
+  height: 64px;
+}
+
+.ranking-density--secondary .ranking-position-medal {
+  width: 56px;
+  height: 56px;
+}
+
+.fantasy-position-badge:has(.ranking-position-medal) {
+  padding: 2px;
+}
+
+/* ── Global icon scale (ranking SVG only — containers unchanged) ── */
+
+.fantasy-nav-icon svg,
+.fantasy-section-icon svg,
+.fantasy-icon-box svg {
+  width: 28px;
+  height: 28px;
+  max-width: none;
+  max-height: none;
+}
+
+.fantasy-ranking-row svg,
+.fantasy-leaderboard svg,
+.fantasy-leaderboard-body svg,
+.fantasy-badge-relegation svg {
+  width: 26px;
+  height: 26px;
+  max-width: none;
+  max-height: none;
+}
+
+.fantasy-section-header svg,
+.fantasy-tab svg,
+.ranking-tier-header--selectable svg {
+  width: 24px;
+  height: 24px;
+  max-width: none;
+  max-height: none;
+}

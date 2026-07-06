@@ -1,0 +1,1451 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply min-h-full antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body,
+  #root {
+    @apply min-h-full;
+  }
+
+  body {
+    @apply bg-[#05070d] font-sans text-slate-100 antialiased;
+    background-image: theme('backgroundImage.fantasy-abyss');
+    background-attachment: fixed;
+    transition:
+      background-color 280ms ease,
+      color 280ms ease;
+  }
+
+  body::before {
+    content: '';
+    @apply pointer-events-none fixed inset-0 z-0 bg-fantasy-grain;
+    opacity: 0.028;
+    mix-blend-mode: overlay;
+  }
+
+  body::after {
+    content: '';
+    @apply pointer-events-none fixed inset-0 z-0 bg-fantasy-vignette-strong;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-950;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-amber-900/40 border border-amber-700/20;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-amber-800/50;
+  }
+}
+
+@layer components {
+  .fantasy-shell {
+    @apply relative isolate overflow-hidden bg-[#05070d];
+    transition:
+      background-color 280ms ease,
+      box-shadow 280ms ease;
+  }
+
+  .fantasy-shell::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 z-0 bg-fantasy-atmosphere opacity-90;
+  }
+
+  .fantasy-shell::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 z-0 bg-fantasy-vignette;
+  }
+
+  .fantasy-app {
+    @apply relative z-[1];
+  }
+
+  .fantasy-content-chrome {
+    @apply relative;
+    background-image: linear-gradient(
+      180deg,
+      rgba(5, 7, 13, 0.15) 0%,
+      rgba(8, 12, 20, 0.35) 100%
+    );
+    transition: background-color 280ms ease;
+  }
+
+  @media (min-width: 1024px) {
+    .fantasy-content-chrome {
+      transition:
+        flex 240ms ease,
+        width 240ms ease,
+        background-color 280ms ease;
+    }
+  }
+
+  .fantasy-main {
+    @apply relative bg-transparent;
+    background-image:
+      radial-gradient(ellipse 90% 50% at 50% 0%, rgba(212, 160, 23, 0.035) 0%, transparent 55%),
+      linear-gradient(180deg, rgba(8, 12, 20, 0.25) 0%, rgba(5, 7, 13, 0.55) 100%);
+    transition:
+      background-color 280ms ease,
+      opacity 280ms ease;
+  }
+
+  .fantasy-sidebar {
+    @apply relative border-r;
+
+    /* hud-panel--main material parity (rankings plate) */
+    border-right-color: rgba(255, 255, 255, 0.13);
+    background-color: #05070b;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 160, 23, 0.05) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 55% at 0% 40%, rgba(52, 211, 153, 0.04) 0%, transparent 48%),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.015) 20%,
+        rgba(0, 0, 0, 0.08) 50%,
+        rgba(0, 0, 0, 0.2) 100%
+      );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+      0 1px 3px rgba(0, 0, 0, 0.36),
+      0 5px 16px rgba(0, 0, 0, 0.22);
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    transition:
+      width 240ms ease,
+      border-color 280ms ease,
+      box-shadow 280ms ease;
+  }
+
+  .fantasy-sidebar::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.045);
+    border-top-color: rgba(255, 255, 255, 0.06);
+    border-bottom-color: rgba(0, 0, 0, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.03),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .fantasy-sidebar::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .fantasy-sidebar-header,
+  .fantasy-sidebar-nav,
+  .fantasy-sidebar-footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (min-width: 1024px) {
+    .fantasy-sidebar {
+      width: 290px;
+    }
+
+    .fantasy-sidebar.fantasy-sidebar--collapsed {
+      width: 72px;
+    }
+  }
+
+  .fantasy-sidebar-header {
+    @apply relative flex items-center justify-between border-b p-4;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    background: transparent;
+    transition: padding 240ms ease;
+  }
+
+  .fantasy-sidebar-toggle {
+    @apply shrink-0;
+  }
+
+  .fantasy-sidebar-brand {
+    @apply flex min-w-0 flex-1 items-center gap-3;
+    transition: gap 240ms ease;
+  }
+
+  .fantasy-sidebar-brand-text {
+    overflow: hidden;
+    transition: opacity 240ms ease, max-width 240ms ease;
+  }
+
+  .fantasy-sidebar-close {
+    @apply rounded-lg p-2 text-slate-400 transition-all duration-200 hover:translate-x-0.5 hover:bg-slate-800/60 hover:text-slate-100 lg:hidden;
+  }
+
+  .fantasy-sidebar-nav {
+    @apply flex-1 space-y-1 overflow-y-auto p-3;
+    transition: padding 240ms ease;
+  }
+
+  .fantasy-sidebar-section {
+    @apply mb-3 px-3;
+  }
+
+  .fantasy-sidebar-section-label {
+    @apply fantasy-meta text-amber-200/55;
+  }
+
+  .fantasy-section-divider {
+    @apply relative my-5 px-3 pt-4;
+  }
+
+  .fantasy-section-divider::before {
+    content: '';
+    @apply absolute left-3 right-3 top-0 h-px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(212, 160, 23, 0.2) 20%,
+      rgba(148, 163, 184, 0.15) 50%,
+      rgba(34, 211, 238, 0.12) 80%,
+      transparent 100%
+    );
+  }
+
+  .fantasy-sidebar-footer {
+    @apply relative border-t p-4;
+    border-top-color: rgba(255, 255, 255, 0.08);
+    background: transparent;
+    transition: padding 240ms ease;
+  }
+
+  .fantasy-sidebar .fantasy-nav-item {
+    @apply text-slate-200/90;
+  }
+
+  .fantasy-sidebar .fantasy-nav-label {
+    @apply text-slate-200/90;
+  }
+
+  .fantasy-sidebar .fantasy-nav-icon-inactive {
+    background: linear-gradient(
+      145deg,
+      rgba(58, 48, 32, 0.82) 0%,
+      rgba(28, 22, 14, 0.88) 100%
+    );
+    @apply text-slate-300;
+    border-color: rgba(168, 128, 56, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .fantasy-sidebar .fantasy-nav-item:hover .fantasy-nav-icon-inactive {
+    background: linear-gradient(
+      145deg,
+      rgba(68, 58, 38, 0.88) 0%,
+      rgba(32, 26, 18, 0.92) 100%
+    );
+    @apply text-slate-200;
+    border-color: rgba(168, 128, 56, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 0 10px rgba(168, 128, 56, 0.1);
+  }
+
+  .fantasy-sidebar .fantasy-sidebar-brand .fantasy-meta {
+    color: rgba(253, 230, 138, 0.55);
+  }
+
+  .fantasy-sidebar .fantasy-icon-box {
+    width: 52px;
+    height: 52px;
+  }
+
+  .fantasy-sidebar .fantasy-nav-item:hover {
+    @apply text-slate-200;
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.06);
+    transform: none;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  .fantasy-sidebar .fantasy-nav-item:hover::after {
+    opacity: 1;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, transparent 55%);
+  }
+
+  .fantasy-sidebar .fantasy-nav-item.fantasy-nav-active:hover {
+    transform: none;
+  }
+
+  .fantasy-sidebar .fantasy-nav-item.fantasy-nav-active {
+    transform: none;
+    scale: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .fantasy-sidebar .fantasy-nav-item.fantasy-nav-active::after {
+    opacity: 0;
+  }
+
+  .fantasy-sidebar-footer-text {
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 240ms ease, max-width 240ms ease;
+  }
+
+  @media (min-width: 1024px) {
+    .fantasy-sidebar--collapsed .fantasy-sidebar-header {
+      @apply flex-col items-center justify-center gap-0 px-0 py-3;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-sidebar-toggle {
+      @apply mx-auto w-auto justify-center px-2 py-2.5;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-sidebar-brand {
+      @apply hidden;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-sidebar-nav {
+      @apply px-0 py-3;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-sidebar-section,
+    .fantasy-sidebar--collapsed .fantasy-section-divider {
+      display: none;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-nav-item {
+      @apply mx-auto w-[52px] justify-center gap-0 px-0 py-2.5;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-nav-item:hover {
+      transform: none;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-nav-icon {
+      @apply mx-auto flex shrink-0 items-center justify-center;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-nav-label {
+      display: none;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-nav-chevron {
+      display: none;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-sidebar-footer {
+      @apply flex flex-col items-center px-0 py-3;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-sidebar-footer > div {
+      @apply w-full;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-sidebar-footer-text {
+      display: none;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-sidebar-admin-badge {
+      @apply mx-auto w-[52px] justify-center gap-0 px-0 py-2.5;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-btn-sidebar-login,
+    .fantasy-sidebar--collapsed .fantasy-btn-sidebar-logout {
+      @apply mx-auto w-[52px] justify-center gap-0 px-0 py-2.5;
+    }
+
+    .fantasy-sidebar--collapsed .fantasy-nav-item::after {
+      display: none;
+    }
+
+    .fantasy-sidebar--collapsed [data-sidebar-tooltip] {
+      position: relative;
+    }
+
+    .fantasy-sidebar--collapsed [data-sidebar-tooltip]::before {
+      content: attr(data-sidebar-tooltip);
+      position: absolute;
+      left: calc(100% + 10px);
+      top: 50%;
+      z-index: 60;
+      transform: translateY(-50%);
+      padding: 0.375rem 0.625rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(212, 160, 23, 0.25);
+      background: rgba(12, 16, 26, 0.96);
+      color: rgb(226 232 240);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 175ms ease;
+      transition-delay: 0ms;
+    }
+
+    .fantasy-sidebar--collapsed [data-sidebar-tooltip]:hover::before {
+      opacity: 1;
+    }
+
+    .fantasy-sidebar--expanded .fantasy-sidebar-header {
+      @apply gap-2;
+    }
+
+    .fantasy-sidebar--expanded .fantasy-sidebar-toggle {
+      @apply w-auto shrink-0 px-2 py-2.5;
+    }
+  }
+
+  .fantasy-sidebar-admin-badge {
+    @apply flex items-center gap-2 rounded-lg border border-emerald-500/35 bg-emerald-950/40 px-3 py-2 shadow-glow-cyan;
+  }
+
+  .fantasy-nav-item {
+    @apply relative flex w-full items-center gap-3.5 rounded-xl border border-transparent px-3 py-3 text-left text-slate-400/80;
+    transition:
+      transform 250ms ease,
+      background-color 250ms ease,
+      border-color 250ms ease,
+      box-shadow 250ms ease,
+      color 250ms ease;
+  }
+
+  .fantasy-nav-item::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-200;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, transparent 55%);
+  }
+
+  .fantasy-nav-item:hover {
+    @apply translate-x-1.5 border-white/[0.06] bg-slate-800/45 text-slate-200;
+    box-shadow:
+      inset 3px 0 0 rgba(148, 163, 184, 0.35),
+      0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .fantasy-nav-item:hover::after {
+    @apply opacity-100;
+  }
+
+  .fantasy-nav-active {
+    @apply translate-x-1 border-white/[0.1] bg-slate-800/90 text-slate-50 shadow-panel-float;
+    box-shadow:
+      inset 4px 0 0 rgba(212, 160, 23, 0.85),
+      0 6px 28px rgba(212, 160, 23, 0.12),
+      0 0 24px rgba(212, 160, 23, 0.06);
+    transform: translateX(6px) scale(1.02);
+  }
+
+  .fantasy-nav-active::after {
+    @apply opacity-100;
+    background: linear-gradient(90deg, rgba(212, 160, 23, 0.08) 0%, transparent 60%);
+  }
+
+  .fantasy-nav-item.fantasy-nav-active:hover {
+    transform: translateX(6px) scale(1.02);
+  }
+
+  .fantasy-nav-active-orcs {
+    --race-color: var(--race-color-orcs);
+    box-shadow:
+      inset 4px 0 0 rgba(34, 197, 94, 0.85),
+      0 6px 28px rgba(34, 197, 94, 0.1);
+  }
+
+  .fantasy-nav-active-elves {
+    --race-color: var(--race-color-elves);
+    box-shadow:
+      inset 4px 0 0 rgba(167, 139, 250, 0.85),
+      0 6px 28px rgba(167, 139, 250, 0.1);
+  }
+
+  .fantasy-nav-active-humans {
+    --race-color: var(--race-color-humans);
+    box-shadow:
+      inset 4px 0 0 rgba(96, 165, 250, 0.85),
+      0 6px 28px rgba(96, 165, 250, 0.1);
+  }
+
+  .fantasy-nav-active-undead {
+    --race-color: var(--race-color-undead);
+    box-shadow:
+      inset 4px 0 0 rgba(192, 132, 252, 0.85),
+      0 6px 28px rgba(192, 132, 252, 0.1);
+  }
+
+  .fantasy-nav-active-pandarians {
+    --race-color: var(--race-color-pandarians);
+    box-shadow:
+      inset 4px 0 0 rgba(251, 191, 36, 0.85),
+      0 6px 28px rgba(251, 191, 36, 0.1);
+  }
+
+  .fantasy-nav-active-interrazas {
+    --race-color: var(--race-color-interrazas);
+    box-shadow:
+      inset 4px 0 0 rgba(148, 163, 184, 0.75),
+      0 6px 28px rgba(148, 163, 184, 0.08);
+  }
+
+  .fantasy-nav-active-leagues {
+    --race-color: var(--race-color-leagues);
+    box-shadow:
+      inset 4px 0 0 rgba(232, 121, 249, 0.85),
+      0 6px 28px rgba(232, 121, 249, 0.12);
+  }
+
+  .fantasy-nav-active-config {
+    --race-color: var(--race-color-config);
+    box-shadow:
+      inset 4px 0 0 rgba(52, 211, 153, 0.9),
+      0 6px 28px rgba(52, 211, 153, 0.14);
+  }
+
+  .fantasy-nav-label {
+    @apply flex-1 truncate text-left text-sm font-semibold tracking-wide;
+    transition: opacity 240ms ease, max-width 240ms ease;
+  }
+
+  .fantasy-nav-chevron {
+    @apply hidden h-4 w-4 shrink-0 text-amber-400/50 sm:block;
+  }
+
+  .fantasy-nav-item:hover .fantasy-nav-chevron {
+    @apply text-amber-300/70;
+  }
+
+  .fantasy-header {
+    @apply relative border-b border-white/[0.05] bg-slate-950/80 shadow-panel-deep backdrop-blur-2xl;
+    background-image: linear-gradient(
+      90deg,
+      rgba(14, 18, 28, 0.95) 0%,
+      rgba(10, 14, 22, 0.88) 50%,
+      rgba(14, 18, 28, 0.95) 100%
+    );
+    transition:
+      border-color 280ms ease,
+      background-color 280ms ease;
+  }
+
+  .war-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+      180deg,
+      #fff3b0 0%,
+      #f7d774 20%,
+      #d4af37 45%,
+      #b8860b 70%,
+      #fff3b0 100%
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+      0 0 10px rgba(212, 175, 55, 0.35),
+      0 0 20px rgba(184, 134, 11, 0.25);
+
+    font-family: 'Cinzel', serif;
+  }
+
+  .fantasy-card {
+    @apply relative rounded-2xl border border-white/[0.07] bg-slate-900/55 p-5 shadow-panel-float backdrop-blur-lg sm:p-6;
+    background-image:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, transparent 42%),
+      linear-gradient(180deg, rgba(16, 22, 34, 0.65) 0%, rgba(8, 12, 20, 0.78) 100%);
+    transition:
+      border-color 280ms ease,
+      box-shadow 280ms ease,
+      background-color 280ms ease;
+  }
+
+  .fantasy-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/[0.06];
+  }
+
+  .fantasy-card::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-0 h-px rounded-t-2xl bg-gradient-to-r from-transparent via-white/10 to-transparent;
+  }
+
+  .fantasy-glow-gold {
+    @apply border-amber-500/30 shadow-glow-gold;
+  }
+
+  .fantasy-glow-cyan {
+    @apply border-cyan-500/25 shadow-glow-cyan;
+  }
+
+  .fantasy-glow-purple {
+    @apply border-purple-500/30 shadow-glow-purple;
+  }
+
+  .fantasy-panel-view {
+    @apply relative min-h-full rounded-2xl border border-white/[0.06] bg-slate-900/40 p-5 shadow-panel-float backdrop-blur-md sm:p-6;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%),
+      linear-gradient(180deg, rgba(12, 18, 30, 0.55) 0%, rgba(6, 10, 18, 0.72) 100%);
+    transition:
+      border-color 280ms ease,
+      box-shadow 280ms ease,
+      background-color 280ms ease;
+  }
+
+  .fantasy-panel-view::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/[0.04];
+  }
+
+  .fantasy-page-header {
+    @apply mb-6 space-y-1.5 sm:mb-8;
+  }
+
+  .fantasy-page-title {
+    @apply fantasy-title mb-6;
+  }
+
+  .fantasy-section-block {
+    @apply space-y-6;
+  }
+
+  .fantasy-section-header {
+    @apply mb-5 flex items-center gap-3.5;
+  }
+
+  .fantasy-tabs-bar {
+    @apply -mx-1 mb-6 flex gap-2 overflow-x-auto border-b border-amber-900/20 px-1 pb-4 sm:mb-8;
+  }
+
+  .fantasy-cards-grid {
+    @apply grid grid-cols-1 gap-6 lg:grid-cols-3;
+  }
+
+  .fantasy-cards-grid-2 {
+    @apply grid grid-cols-1 gap-6 xl:grid-cols-2;
+  }
+
+  .fantasy-table-stack {
+    @apply space-y-5;
+  }
+
+  .fantasy-title {
+    @apply font-display text-2xl font-bold tracking-wide text-slate-50 sm:text-3xl;
+    text-shadow: 0 0 32px rgba(212, 160, 23, 0.22), 0 2px 8px rgba(0, 0, 0, 0.65);
+  }
+
+  .fantasy-section-title {
+    @apply font-display text-lg font-semibold tracking-wide text-slate-200 sm:text-xl;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .fantasy-subtitle {
+    @apply text-sm leading-relaxed text-slate-400/75 sm:text-base;
+  }
+
+  .fantasy-meta {
+    @apply text-xs uppercase text-slate-500/65;
+    letter-spacing: 0.12em;
+    line-height: 1.3;
+  }
+
+  .fantasy-player-name {
+    @apply text-[15px] font-medium leading-snug text-slate-200/90 sm:text-base;
+  }
+
+  .fantasy-player-name-empty {
+    @apply text-[15px] font-medium italic text-slate-500/70 sm:text-base;
+  }
+
+  .fantasy-comment {
+    @apply text-sm leading-relaxed text-slate-400/65;
+  }
+
+  /* ── AAA competitive leaderboard ── */
+
+  .fantasy-leaderboard {
+    @apply overflow-visible rounded-2xl border border-white/[0.08] bg-slate-950/70 p-3 shadow-panel-elevated backdrop-blur-lg sm:p-4;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 160, 23, 0.04) 0%, transparent 55%),
+      linear-gradient(180deg, rgba(12, 18, 30, 0.75) 0%, rgba(5, 7, 13, 0.92) 100%);
+  }
+
+  .fantasy-leaderboard-header {
+    @apply mb-2 flex items-center gap-4 px-3 pb-2 text-[10px] font-semibold uppercase text-amber-200/45 sm:px-4;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  }
+
+  .fantasy-leaderboard-header-pos {
+    @apply w-16 shrink-0 text-center sm:w-[4.75rem] sm:text-left;
+  }
+
+  .fantasy-leaderboard-header-player {
+    @apply min-w-0 flex-1;
+  }
+
+  .fantasy-leaderboard-header-meta {
+    @apply hidden min-w-0 flex-1 sm:block;
+  }
+
+  .fantasy-leaderboard-body {
+    @apply flex flex-col gap-2.5;
+  }
+
+  .fantasy-ranking-row {
+    @apply relative flex min-h-[4.25rem] items-center gap-3 rounded-xl border border-white/[0.06] px-3 py-4 sm:gap-4 sm:px-5 sm:py-[1.125rem];
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0%,
+      rgba(255, 255, 255, 0.008) 35%,
+      transparent 100%
+    );
+    transition:
+      transform 200ms ease-out,
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out,
+      background-color 200ms ease-out,
+      opacity 200ms ease-out;
+  }
+
+  .fantasy-ranking-row::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-xl opacity-0;
+    transition: opacity 200ms ease-out;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      transparent 45%
+    );
+  }
+
+  .fantasy-ranking-row:hover {
+    transform: translateX(4px) scale(1.006);
+    @apply border-white/[0.1] shadow-panel-float;
+  }
+
+  .fantasy-ranking-row:hover::after {
+    @apply opacity-100;
+  }
+
+  .fantasy-ranking-pos {
+    @apply flex w-16 shrink-0 items-center justify-center sm:w-[4.75rem] sm:justify-start;
+    padding-top: 1px;
+  }
+
+  .fantasy-ranking-player {
+    @apply min-w-0 flex-1;
+  }
+
+  .fantasy-ranking-meta {
+    @apply hidden min-w-0 flex-1 items-center justify-between gap-3 sm:flex;
+  }
+
+  .fantasy-position {
+    @apply inline-flex min-w-[2.75rem] items-center justify-center font-display text-3xl font-black tabular-nums leading-none text-slate-200 sm:text-4xl;
+    transform: translateY(-0.5px);
+    text-shadow:
+      0 0 20px rgba(148, 163, 184, 0.18),
+      0 2px 8px rgba(0, 0, 0, 0.55);
+  }
+
+  .fantasy-position-mid {
+    @apply text-cyan-100/95;
+    text-shadow:
+      0 0 22px rgba(34, 211, 238, 0.35),
+      0 0 40px rgba(34, 211, 238, 0.1),
+      0 2px 8px rgba(0, 0, 0, 0.55);
+  }
+
+  .fantasy-position-low {
+    @apply text-slate-300/90;
+    text-shadow:
+      0 0 14px rgba(100, 116, 139, 0.22),
+      0 2px 6px rgba(0, 0, 0, 0.5);
+  }
+
+  .fantasy-position-badge {
+    @apply flex h-12 w-12 items-center justify-center rounded-xl font-display text-lg font-black shadow-glow-gold sm:h-14 sm:w-14 sm:text-xl;
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  .fantasy-ranking-row:hover .fantasy-position-badge {
+    transform: scale(1.04);
+  }
+
+  /* ── Fase 3.4.1: tier row density (structural weight only) ── */
+
+  .ranking-density--primary .fantasy-leaderboard-body {
+    @apply gap-3.5;
+  }
+
+  .ranking-density--primary .fantasy-ranking-row {
+    @apply min-h-[5.5rem] gap-4 px-5 py-5 sm:py-6;
+  }
+
+  .ranking-density--primary .fantasy-position {
+    @apply min-w-[3rem] text-4xl sm:text-5xl;
+  }
+
+  .ranking-density--primary .fantasy-position-badge {
+    @apply h-14 w-14 text-xl sm:h-16 sm:w-16 sm:text-2xl;
+  }
+
+  .ranking-density--primary .fantasy-player-name,
+  .ranking-density--primary .fantasy-player-name-empty {
+    @apply text-base sm:text-lg;
+  }
+
+  .ranking-density--primary .fantasy-comment {
+    @apply text-sm sm:text-[15px];
+  }
+
+  .ranking-density--primary .fantasy-leaderboard-header {
+    @apply pb-3 text-[11px];
+  }
+
+  .ranking-density--normal .fantasy-leaderboard-body {
+    @apply gap-2.5;
+  }
+
+  .ranking-density--normal .fantasy-leaderboard-header {
+    @apply pb-2 text-[10px];
+  }
+
+  .ranking-density--secondary .fantasy-leaderboard-body {
+    @apply gap-1.5;
+  }
+
+  .ranking-density--secondary .fantasy-ranking-row {
+    @apply min-h-[3.25rem] gap-2.5 px-3 py-2.5 sm:px-4 sm:py-3;
+  }
+
+  .ranking-density--secondary .fantasy-position {
+    @apply min-w-[2rem] text-2xl sm:text-3xl;
+  }
+
+  .ranking-density--secondary .fantasy-position-badge {
+    @apply h-9 w-9 text-sm sm:h-10 sm:w-10;
+  }
+
+  .ranking-density--secondary .fantasy-player-name,
+  .ranking-density--secondary .fantasy-player-name-empty {
+    @apply text-sm;
+  }
+
+  .ranking-density--secondary .fantasy-comment {
+    @apply text-xs leading-snug;
+  }
+
+  .ranking-density--secondary .fantasy-leaderboard-header {
+    @apply pb-1.5 text-[9px];
+  }
+
+  /* ── Fase 3.5/3.6: tier focus + RPG feel layer ── */
+
+  .hud-module--selectable {
+    @apply cursor-pointer outline-none;
+    transition:
+      transform 200ms ease-out,
+      opacity 200ms ease-out,
+      border-color 200ms ease-out,
+      background-color 200ms ease-out;
+  }
+
+  .hud-module--selectable:hover {
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  .hud-module--selectable:focus-visible {
+    @apply ring-1 ring-amber-500/40 ring-offset-1 ring-offset-transparent;
+  }
+
+  .hud-module--selectable.ranking-focus--active {
+    @apply relative z-[2];
+    transform: scale(1.015);
+  }
+
+  .hud-module--selectable.ranking-focus--active:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+
+  .hud-module--selectable.ranking-focus--dimmed {
+    @apply opacity-[0.65];
+    transform: scale(0.985);
+  }
+
+  .hud-module--selectable.ranking-focus--dimmed:hover {
+    transform: translateY(-2px) scale(0.985);
+  }
+
+  .ranking-tier-header--selectable {
+    @apply cursor-pointer;
+    transition:
+      transform 200ms ease-out,
+      opacity 200ms ease-out,
+      background-color 200ms ease-out;
+  }
+
+  .ranking-tier-header--selectable:hover {
+    @apply bg-white/[0.03];
+    transform: translateY(-1px);
+  }
+
+  .ranking-tier-header--selectable:active {
+    transform: translateY(0);
+  }
+
+  /* Form/admin controls: no RPG motion layered on interactive widgets */
+  .hud-module input,
+  .hud-module textarea,
+  .hud-module select,
+  .hud-module button,
+  .hud-module .fantasy-version-panel,
+  .hud-module .fantasy-alert-error-block {
+    transition-property: background-color, border-color, color, opacity;
+    transition-duration: 0ms;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fantasy-ranking-row,
+    .fantasy-ranking-row::after,
+    .fantasy-position-badge {
+      transition: none;
+    }
+
+    .fantasy-ranking-row:hover,
+    .fantasy-ranking-row:hover .fantasy-position-badge {
+      transform: none;
+    }
+
+    .hud-module--selectable,
+    .ranking-tier-header--selectable {
+      transition: none;
+    }
+
+    .hud-module--selectable:hover,
+    .hud-module--selectable.ranking-focus--active,
+    .hud-module--selectable.ranking-focus--active:hover,
+    .hud-module--selectable.ranking-focus--dimmed,
+    .hud-module--selectable.ranking-focus--dimmed:hover,
+    .ranking-tier-header--selectable:hover,
+    .ranking-tier-header--selectable:active {
+      transform: none;
+    }
+
+    .hud-module--selectable.ranking-focus--dimmed {
+      opacity: 0.65;
+    }
+  }
+
+  .fantasy-tab {
+    @apply flex shrink-0 items-center gap-2.5 rounded-lg border border-transparent px-3.5 py-2.5 text-sm font-medium transition-all sm:px-4;
+  }
+
+  .fantasy-tab-active {
+    @apply border-amber-500/40 bg-amber-500/15 text-amber-300 shadow-glow-gold;
+  }
+
+  .fantasy-tab-inactive {
+    @apply text-slate-400/85 hover:border-white/[0.06] hover:bg-slate-800/35 hover:text-slate-200;
+  }
+
+  .fantasy-btn {
+    @apply flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-all;
+  }
+
+  .fantasy-btn-gold {
+    @apply border-amber-500/40 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 hover:shadow-glow-gold;
+  }
+
+  .fantasy-btn-green {
+    @apply border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25;
+  }
+
+  .fantasy-btn-blue {
+    @apply border-cyan-500/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 hover:shadow-glow-cyan;
+  }
+
+  .fantasy-btn-red {
+    @apply border-red-500/40 bg-red-500/15 text-red-300 hover:bg-red-500/25 hover:shadow-glow-red;
+  }
+
+  .fantasy-input {
+    @apply w-full rounded-lg border border-slate-600/80 bg-slate-950/60 px-3 py-2 text-white placeholder-slate-500 outline-none transition-all focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/40;
+  }
+
+  .fantasy-input-lg {
+    @apply fantasy-input px-4 py-3;
+  }
+
+  .fantasy-btn-block {
+    @apply w-full justify-center py-3 font-semibold disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .fantasy-btn-icon {
+    @apply shrink-0 rounded-lg border border-slate-700/50 bg-slate-800/50 p-2 text-slate-300 transition-colors hover:bg-slate-700/50 hover:text-white;
+  }
+
+  .fantasy-btn-sidebar-login {
+    @apply fantasy-btn fantasy-btn-gold w-full justify-center py-3;
+  }
+
+  .fantasy-btn-sidebar-logout {
+    @apply fantasy-btn w-full border-slate-700 bg-slate-800/50 text-slate-400 hover:border-red-500/30 hover:bg-red-500/20 hover:text-red-400;
+  }
+
+  .fantasy-alert-error-inline {
+    @apply flex items-center gap-2 rounded-lg border border-red-500/40 bg-red-950/40 px-4 py-2 text-sm text-red-300 shadow-glow-red;
+  }
+
+  .fantasy-alert-error-block {
+    @apply flex items-center gap-3 rounded-xl border border-red-500/40 bg-red-950/40 p-4 text-red-300 shadow-glow-red;
+  }
+
+  .fantasy-alert-success {
+    @apply flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-4 py-3 text-sm text-emerald-300;
+  }
+
+  .fantasy-badge-relegation {
+    @apply flex shrink-0 items-center gap-2 rounded-lg border border-red-500/40 bg-red-950/40 px-3 py-1.5 text-red-400 shadow-glow-red;
+  }
+
+  .fantasy-section-icon {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border shadow-glow-gold sm:h-12 sm:w-12;
+    margin-top: -1px;
+  }
+
+  .fantasy-empty-state {
+    @apply fantasy-card flex items-center gap-3 text-slate-400;
+  }
+
+  .fantasy-version-panel {
+    @apply fantasy-card fantasy-glow-cyan space-y-2;
+  }
+
+  .fantasy-version-item {
+    @apply flex w-full items-center justify-between rounded-lg border border-slate-600/60 bg-slate-950/50 px-3 py-2 text-left transition-all hover:border-cyan-500/30 hover:bg-slate-800/50 disabled:opacity-50;
+  }
+
+  .fantasy-modal-overlay {
+    @apply fixed inset-0 z-50 flex animate-fadeIn items-center justify-center bg-black/80 backdrop-blur-sm;
+  }
+
+  .fantasy-modal-card {
+    @apply fantasy-card fantasy-glow-gold mx-4 w-full max-w-md animate-scaleIn p-6;
+  }
+
+  .fantasy-clock-badge {
+    @apply flex items-center gap-2 rounded-lg border border-cyan-500/20 bg-slate-950/50 px-3 py-1.5 shadow-glow-cyan sm:px-4 sm:py-2;
+  }
+
+  .fantasy-nav-icon {
+    @apply flex shrink-0 items-center justify-center rounded-lg border border-white/[0.08] transition-all duration-200;
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.22) 100%);
+  }
+
+  .fantasy-nav-icon svg,
+  .fantasy-section-icon svg,
+  .fantasy-icon-box svg {
+    width: 28px;
+    height: 28px;
+    max-width: none;
+    max-height: none;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.18));
+  }
+
+  .fantasy-nav-icon-active {
+    @apply border-amber-400/35 bg-amber-500/20 text-amber-300 shadow-glow-gold;
+    box-shadow:
+      0 0 16px rgba(212, 160, 23, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .fantasy-nav-icon-inactive {
+    @apply bg-slate-900/60 text-slate-500;
+  }
+
+  .fantasy-nav-item:hover .fantasy-nav-icon-inactive {
+    @apply border-white/[0.08] bg-slate-800/70 text-slate-300;
+    box-shadow: 0 0 12px rgba(148, 163, 184, 0.12);
+  }
+
+  .fantasy-nav-active .fantasy-nav-icon-active {
+    transform: scale(1.08);
+  }
+
+  .fantasy-league-tab {
+    @apply relative overflow-hidden rounded-xl border p-5 text-left transition-all transform hover:scale-[1.02];
+  }
+
+  .fantasy-league-tab-active {
+    @apply border-purple-400/40 bg-gradient-to-br shadow-glow-purple;
+  }
+
+  .fantasy-league-tab-inactive {
+    @apply border-purple-900/20 bg-slate-900/40 hover:border-purple-500/30;
+  }
+
+  .fantasy-position-badge-gold {
+    @apply bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-600 text-slate-900 ring-2 ring-amber-300/50;
+    box-shadow:
+      0 0 28px rgba(251, 191, 36, 0.45),
+      0 0 48px rgba(212, 160, 23, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .fantasy-position-badge-silver {
+    @apply bg-gradient-to-br from-slate-200 via-slate-300 to-slate-500 text-slate-900 ring-2 ring-slate-200/40;
+    box-shadow:
+      0 0 20px rgba(203, 213, 225, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .fantasy-position-badge-bronze {
+    @apply bg-gradient-to-br from-amber-500 via-amber-700 to-amber-900 text-white ring-2 ring-amber-600/40;
+    box-shadow:
+      0 0 18px rgba(217, 119, 6, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .fantasy-panel-race-orcs {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%),
+      linear-gradient(180deg, rgba(20, 83, 45, 0.2) 0%, rgb(15, 23, 42) 100%);
+  }
+
+  .fantasy-panel-race-elves {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%),
+      linear-gradient(180deg, rgba(6, 78, 59, 0.2) 0%, rgb(15, 23, 42) 100%);
+  }
+
+  .fantasy-panel-race-humans {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%),
+      linear-gradient(180deg, rgba(30, 58, 138, 0.2) 0%, rgb(15, 23, 42) 100%);
+  }
+
+  .fantasy-panel-race-undead {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%),
+      linear-gradient(180deg, rgba(76, 29, 149, 0.2) 0%, rgb(15, 23, 42) 100%);
+  }
+
+  .fantasy-panel-race-pandarians {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%),
+      linear-gradient(180deg, rgba(120, 53, 15, 0.2) 0%, rgb(15, 23, 42) 100%);
+  }
+
+  .fantasy-panel-race-interrazas {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%),
+      linear-gradient(180deg, rgba(30, 41, 59, 0.2) 0%, rgb(15, 23, 42) 100%);
+  }
+
+  .fantasy-icon-box {
+    @apply flex items-center justify-center rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-400 to-amber-600 shadow-glow-gold;
+  }
+
+  .fantasy-relegation-row {
+    @apply border-red-500/20 bg-gradient-to-r from-red-950/40 via-red-950/20 to-transparent;
+    box-shadow:
+      inset 4px 0 0 rgba(239, 68, 68, 0.7),
+      0 4px 20px rgba(239, 68, 68, 0.06);
+  }
+
+  .fantasy-relegation-row:hover {
+    @apply border-red-500/35 bg-red-950/45;
+    box-shadow:
+      inset 4px 0 0 rgba(248, 113, 113, 0.85),
+      0 8px 32px rgba(239, 68, 68, 0.12);
+  }
+
+  /* ── Top 3 neon glow (legendary hierarchy — global all rankings) ── */
+
+  @keyframes rankPulse {
+    0%,
+    100% {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        inset 0 0 18px rgba(255, 215, 0, 0.07),
+        0 0 12px rgba(255, 215, 0, 0.4),
+        0 0 28px rgba(255, 215, 0, 0.26),
+        0 0 48px rgba(255, 215, 0, 0.13);
+    }
+
+    50% {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 22px rgba(255, 215, 0, 0.1),
+        0 0 16px rgba(255, 215, 0, 0.52),
+        0 0 34px rgba(255, 215, 0, 0.34),
+        0 0 58px rgba(255, 215, 0, 0.17);
+    }
+  }
+
+  .fantasy-ranking-row.fantasy-top-row {
+    transition:
+      box-shadow 220ms ease-out,
+      border-color 220ms ease-out,
+      filter 220ms ease-out,
+      transform 200ms ease-out;
+  }
+
+  .fantasy-ranking-row.fantasy-top-row-1 {
+    position: relative;
+    border: 1px solid rgba(255, 215, 0, 0.42);
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 215, 0, 0.09) 0%,
+      rgba(255, 215, 0, 0.025) 38%,
+      transparent 72%
+    );
+    filter: brightness(1.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 0 18px rgba(255, 215, 0, 0.07),
+      0 0 12px rgba(255, 215, 0, 0.4),
+      0 0 28px rgba(255, 215, 0, 0.26),
+      0 0 48px rgba(255, 215, 0, 0.13);
+    animation: rankPulse 2.8s ease-in-out infinite;
+  }
+
+  .fantasy-ranking-row.fantasy-top-row-2 {
+    border: 1px solid rgba(186, 202, 226, 0.38);
+    background-image: linear-gradient(
+      90deg,
+      rgba(186, 202, 226, 0.08) 0%,
+      rgba(147, 197, 253, 0.03) 38%,
+      transparent 72%
+    );
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      inset 0 0 16px rgba(186, 202, 226, 0.06),
+      0 0 10px rgba(186, 202, 226, 0.34),
+      0 0 22px rgba(147, 197, 253, 0.2),
+      0 0 38px rgba(192, 192, 192, 0.11);
+  }
+
+  .fantasy-ranking-row.fantasy-top-row-3 {
+    border: 1px solid rgba(217, 140, 68, 0.36);
+    background-image: linear-gradient(
+      90deg,
+      rgba(205, 127, 50, 0.09) 0%,
+      rgba(251, 146, 60, 0.03) 38%,
+      transparent 72%
+    );
+    filter: brightness(1.05);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      inset 0 0 14px rgba(205, 127, 50, 0.07),
+      0 0 10px rgba(205, 127, 50, 0.3),
+      0 0 20px rgba(251, 146, 60, 0.17),
+      0 0 34px rgba(180, 83, 9, 0.11);
+  }
+
+  .fantasy-ranking-row.fantasy-top-row:hover {
+    transform: translateX(4px) scale(1.006);
+  }
+
+  .fantasy-ranking-row.fantasy-top-row-1:hover {
+    animation-play-state: paused;
+    filter: brightness(1.12);
+    border-color: rgba(255, 215, 0, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 0 24px rgba(255, 215, 0, 0.12),
+      0 0 16px rgba(255, 215, 0, 0.52),
+      0 0 32px rgba(255, 215, 0, 0.36),
+      0 0 56px rgba(255, 215, 0, 0.18);
+  }
+
+  .fantasy-ranking-row.fantasy-top-row-2:hover {
+    filter: brightness(1.1);
+    border-color: rgba(203, 213, 225, 0.48);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      inset 0 0 18px rgba(186, 202, 226, 0.09),
+      0 0 12px rgba(186, 202, 226, 0.4),
+      0 0 26px rgba(147, 197, 253, 0.24),
+      0 0 42px rgba(192, 192, 192, 0.14);
+  }
+
+  .fantasy-ranking-row.fantasy-top-row-3:hover {
+    filter: brightness(1.09);
+    border-color: rgba(217, 140, 68, 0.48);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 0 16px rgba(205, 127, 50, 0.1),
+      0 0 12px rgba(205, 127, 50, 0.36),
+      0 0 24px rgba(251, 146, 60, 0.2),
+      0 0 40px rgba(180, 83, 9, 0.14);
+  }
+
+  .fantasy-top-row-1 .fantasy-position-badge,
+  .hud-panel .fantasy-top-row-1 .fantasy-position-badge {
+    box-shadow:
+      0 0 20px rgba(255, 215, 0, 0.42),
+      0 0 36px rgba(255, 215, 0, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .fantasy-top-row-2 .fantasy-position-badge,
+  .hud-panel .fantasy-top-row-2 .fantasy-position-badge {
+    box-shadow:
+      0 0 16px rgba(186, 202, 226, 0.35),
+      0 0 28px rgba(147, 197, 253, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+
+  .fantasy-top-row-3 .fantasy-position-badge,
+  .hud-panel .fantasy-top-row-3 .fantasy-position-badge {
+    box-shadow:
+      0 0 14px rgba(205, 127, 50, 0.32),
+      0 0 26px rgba(251, 146, 60, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .hud-panel .fantasy-ranking-row.fantasy-top-row-1,
+  .hud-panel .fantasy-ranking-row.fantasy-top-row-2,
+  .hud-panel .fantasy-ranking-row.fantasy-top-row-3 {
+    background-color: transparent;
+  }
+
+  .hud-panel .fantasy-ranking-row.fantasy-top-row-1:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 0 24px rgba(255, 215, 0, 0.12),
+      0 0 16px rgba(255, 215, 0, 0.52),
+      0 0 32px rgba(255, 215, 0, 0.36),
+      0 0 56px rgba(255, 215, 0, 0.18);
+  }
+
+  .hud-panel .fantasy-ranking-row.fantasy-top-row-2:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      inset 0 0 18px rgba(186, 202, 226, 0.09),
+      0 0 12px rgba(186, 202, 226, 0.4),
+      0 0 26px rgba(147, 197, 253, 0.24),
+      0 0 42px rgba(192, 192, 192, 0.14);
+  }
+
+  .hud-panel .fantasy-ranking-row.fantasy-top-row-3:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 0 16px rgba(205, 127, 50, 0.1),
+      0 0 12px rgba(205, 127, 50, 0.36),
+      0 0 24px rgba(251, 146, 60, 0.2),
+      0 0 40px rgba(180, 83, 9, 0.14);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fantasy-ranking-row.fantasy-top-row-1 {
+      animation: none;
+    }
+  }
+
+  .fantasy-mid-row {
+    @apply border-cyan-900/15 bg-gradient-to-r from-slate-900/50 via-slate-900/30 to-transparent;
+    box-shadow: inset 3px 0 0 rgba(100, 116, 139, 0.45);
+  }
+
+  .fantasy-mid-row:hover {
+    @apply border-cyan-500/15;
+    box-shadow:
+      inset 3px 0 0 rgba(34, 211, 238, 0.45),
+      0 8px 28px rgba(34, 211, 238, 0.06);
+  }
+
+  .fantasy-row {
+    @apply border-white/[0.04] bg-slate-900/25;
+    box-shadow: inset 3px 0 0 rgba(71, 85, 105, 0.35);
+  }
+
+  .fantasy-row:hover {
+    @apply border-white/[0.08] bg-slate-800/40;
+    box-shadow:
+      inset 3px 0 0 rgba(148, 163, 184, 0.5),
+      0 8px 28px rgba(0, 0, 0, 0.25);
+  }
+}
+
+@layer utilities {
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slideIn {
+    animation: slideIn 0.4s ease-out;
+  }
+
+  .animate-scaleIn {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}

@@ -1,0 +1,455 @@
+/*
+ * HUD layout — Fase 3.1: geometry & hierarchy
+ * Fase 3.2: Warcraft frame layer (structural weight only)
+ * Fase 3.4: Warcraft weight system (main dominance + tier density)
+ * Fase 3.6: shared motion tokens (transform, opacity, border, background)
+ * Fase 3.7: AAA material layer (physical plate, inset depth)
+ * No glow, neon, blur, or heavy gradients.
+ */
+
+/* ── Fase 3.7 / 3.8: material + rhythm tokens ── */
+
+.hud-container {
+  --hud-r-plate: 10px;
+  --hud-r-frame: 7px;
+  --hud-r-surface: 6px;
+  --hud-r-control: 6px;
+  --hud-motion: 200ms ease-out;
+  --hud-space-xs: 8px;
+  --hud-space-sm: 12px;
+  --hud-space-md: 16px;
+  --hud-space-lg: 20px;
+  --hud-inset-frame: 6px;
+}
+
+.hud-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+}
+
+.hud-header {
+  flex-shrink: 0;
+  margin-bottom: var(--hud-space-md);
+}
+
+.hud-body {
+  display: flex;
+  flex: 1;
+  gap: var(--hud-space-lg);
+  align-items: stretch;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* ── Fase 3.2 / 3.7: physical plate (outer → inner frame → content) ── */
+
+.hud-panel {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hud-space-sm);
+  padding: var(--hud-space-sm);
+  border-radius: var(--hud-r-plate);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 255, 255, 0.15);
+  border-bottom-color: rgba(0, 0, 0, 0.38);
+  background-color: rgba(6, 8, 12, 0.58);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.012) 24%,
+    rgba(0, 0, 0, 0.06) 52%,
+    rgba(0, 0, 0, 0.16) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.32),
+    0 4px 12px rgba(0, 0, 0, 0.18);
+  transition:
+    transform var(--hud-motion),
+    opacity var(--hud-motion),
+    border-color var(--hud-motion),
+    background-color var(--hud-motion);
+}
+
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  inset: var(--hud-inset-frame);
+  border-radius: var(--hud-r-frame);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-top-color: rgba(255, 255, 255, 0.06);
+  border-bottom-color: rgba(0, 0, 0, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hud-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Fase 3.4: panel weight (main scene vs side support) ── */
+
+.hud-panel--main,
+.hud-panel--full {
+  flex: 2.4 1 0%;
+  gap: var(--hud-space-lg);
+  min-height: 0;
+  border-color: rgba(255, 255, 255, 0.13);
+  border-top-color: rgba(255, 255, 255, 0.17);
+  border-bottom-color: rgba(0, 0, 0, 0.42);
+  background-color: rgba(5, 7, 11, 0.66);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.015) 20%,
+    rgba(0, 0, 0, 0.08) 50%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+    0 1px 3px rgba(0, 0, 0, 0.36),
+    0 5px 16px rgba(0, 0, 0, 0.22);
+}
+
+.hud-panel--side {
+  flex: 1 1 0%;
+  gap: var(--hud-space-sm);
+  min-width: 0;
+  max-width: min(36%, 22rem);
+  align-self: stretch;
+  border-color: rgba(255, 255, 255, 0.085);
+  border-top-color: rgba(255, 255, 255, 0.11);
+  border-bottom-color: rgba(0, 0, 0, 0.32);
+  background-color: rgba(6, 8, 12, 0.5);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.028) 0%,
+    rgba(255, 255, 255, 0.008) 22%,
+    rgba(0, 0, 0, 0.05) 54%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.hud-panel--full {
+  flex: 1;
+  gap: var(--hud-space-md);
+  width: 100%;
+}
+
+/* ── Fase 3.7: modules recessed into plate (not floating cards) ── */
+
+.hud-module {
+  position: relative;
+  min-width: 0;
+  padding: var(--hud-space-sm) var(--hud-space-md);
+  flex: 1 1 0%;
+  border-radius: var(--hud-r-surface);
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  border-top-color: rgba(255, 255, 255, 0.05);
+  border-bottom-color: rgba(0, 0, 0, 0.2);
+  background-color: rgba(0, 0, 0, 0.16);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.018) 0%,
+    rgba(0, 0, 0, 0.1) 58%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+  transition:
+    transform var(--hud-motion),
+    opacity var(--hud-motion),
+    border-color var(--hud-motion),
+    background-color var(--hud-motion);
+}
+
+/* Primary = game scene / top tiers — more vertical presence */
+.hud-module--weight-primary {
+  flex: 1.3 1 0%;
+  min-height: 9rem;
+  padding: var(--hud-space-md) var(--hud-space-md);
+  background-color: rgba(0, 0, 0, 0.18);
+  border-color: rgba(255, 255, 255, 0.04);
+  border-top-color: rgba(255, 255, 255, 0.055);
+}
+
+/* Secondary = aux feed / lower tiers — compact support stack */
+.hud-module--weight-secondary {
+  flex: 0.85 1 0%;
+  min-height: 0;
+  padding: 10px var(--hud-space-sm);
+  background-color: rgba(0, 0, 0, 0.12);
+  border-color: rgba(255, 255, 255, 0.028);
+}
+
+.hud-module-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hud-space-sm);
+  padding: var(--hud-space-sm);
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--hud-r-surface);
+  border: 1px solid rgba(255, 255, 255, 0.032);
+  border-top-color: rgba(255, 255, 255, 0.045);
+  border-bottom-color: rgba(0, 0, 0, 0.18);
+  background-color: rgba(0, 0, 0, 0.14);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.015) 0%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.02),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+}
+
+/* ── Fase 3.7: integrate inner leaderboard surfaces with plate material ── */
+
+.hud-panel .fantasy-leaderboard {
+  border-radius: var(--hud-r-surface);
+  border: 1px solid rgba(255, 255, 255, 0.038);
+  border-top-color: rgba(255, 255, 255, 0.048);
+  border-bottom-color: rgba(0, 0, 0, 0.17);
+  background-color: rgba(0, 0, 0, 0.14);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.012) 0%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.hud-panel .fantasy-ranking-row {
+  border-radius: var(--hud-r-control);
+}
+
+.hud-panel .fantasy-ranking-row::after {
+  border-radius: var(--hud-r-control);
+}
+
+.hud-panel .fantasy-ranking-row:not(.fantasy-top-row-1):not(.fantasy-top-row-2):not(.fantasy-top-row-3):hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.hud-panel .fantasy-section-header,
+.hud-panel .ranking-tier-header--selectable {
+  border-radius: var(--hud-r-control);
+}
+
+.hud-panel .fantasy-section-icon {
+  border-radius: var(--hud-r-control);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+/* ── Fase 3.8: HUD rhythm + optical alignment + motion parity ── */
+
+.hud-container .fantasy-page-title {
+  margin-bottom: 0;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+}
+
+.hud-module .fantasy-table-stack > * + * {
+  margin-top: var(--hud-space-md);
+}
+
+.hud-module .fantasy-section-header {
+  margin-bottom: var(--hud-space-md);
+  gap: 14px;
+  align-items: center;
+}
+
+.hud-module .fantasy-section-icon {
+  margin-top: -1px;
+}
+
+.hud-panel .fantasy-leaderboard {
+  padding: var(--hud-space-sm);
+}
+
+.hud-panel .fantasy-leaderboard-header {
+  margin-bottom: var(--hud-space-sm);
+  padding-inline: var(--hud-space-sm);
+  padding-bottom: var(--hud-space-sm);
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+}
+
+.hud-panel .fantasy-leaderboard-body {
+  gap: 11px;
+}
+
+.hud-panel .ranking-density--primary .fantasy-leaderboard-body {
+  gap: 15px;
+}
+
+.hud-panel .ranking-density--normal .fantasy-leaderboard-body {
+  gap: 11px;
+}
+
+.hud-panel .ranking-density--secondary .fantasy-leaderboard-body {
+  gap: 8px;
+}
+
+.hud-panel .fantasy-ranking-row {
+  transition:
+    transform var(--hud-motion),
+    box-shadow var(--hud-motion),
+    border-color var(--hud-motion),
+    background-color var(--hud-motion),
+    opacity var(--hud-motion);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    transparent 42%
+  );
+}
+
+.hud-panel .fantasy-ranking-row::after {
+  transition: opacity var(--hud-motion);
+}
+
+.hud-panel .fantasy-ranking-row:hover {
+  transform: translateX(2px) scale(1.02);
+}
+
+.hud-panel .fantasy-ranking-pos {
+  padding-top: 1px;
+}
+
+.hud-panel .fantasy-position {
+  transform: translateY(-0.5px);
+}
+
+.hud-panel .fantasy-position-badge {
+  transition:
+    transform var(--hud-motion),
+    box-shadow var(--hud-motion);
+}
+
+.hud-panel .fantasy-ranking-row:hover .fantasy-position-badge {
+  transform: scale(1.02);
+}
+
+.hud-panel .fantasy-ranking-player {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.hud-panel .fantasy-player-name,
+.hud-panel .fantasy-player-name-empty {
+  line-height: 1.35;
+}
+
+.hud-panel .fantasy-comment {
+  line-height: 1.45;
+}
+
+.hud-panel .ranking-tier-header--selectable {
+  transition:
+    transform var(--hud-motion),
+    opacity var(--hud-motion),
+    background-color var(--hud-motion);
+}
+
+/* ── Fase 4.5: rankings layout — prevent row clipping ── */
+
+.hud-rankings-layout {
+  align-items: flex-start;
+  min-height: auto;
+}
+
+.hud-rankings-layout .hud-panel {
+  overflow: visible;
+  min-height: auto;
+  padding-bottom: 8px;
+}
+
+.hud-rankings-layout .hud-module {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.hud-rankings-layout .hud-module--weight-primary {
+  min-height: 0;
+  flex: 0 1 auto;
+}
+
+.hud-rankings-layout .hud-module--weight-secondary {
+  flex: 0 1 auto;
+}
+
+@media (max-width: 1023px) {
+  .hud-header {
+    margin-bottom: var(--hud-space-sm);
+  }
+
+  .hud-body {
+    flex-direction: column;
+    gap: var(--hud-space-md);
+  }
+
+  .hud-panel--main,
+  .hud-panel--side {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    gap: var(--hud-space-sm);
+  }
+
+  .hud-module .fantasy-section-header {
+    margin-bottom: var(--hud-space-sm);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hud-panel .fantasy-leaderboard-header-pos,
+  .hud-panel .fantasy-ranking-pos {
+    width: 4.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-panel,
+  .hud-module {
+    transition: none;
+  }
+
+  .hud-panel .fantasy-ranking-row,
+  .hud-panel .fantasy-ranking-row::after,
+  .hud-panel .fantasy-position-badge,
+  .hud-panel .ranking-tier-header--selectable {
+    transition: none;
+  }
+
+  .hud-panel .fantasy-ranking-row:hover,
+  .hud-panel .fantasy-ranking-row:hover .fantasy-position-badge {
+    transform: none;
+  }
+}
